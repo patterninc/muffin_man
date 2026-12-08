@@ -31,5 +31,14 @@ RSpec.describe MuffinMan::ListingsRestrictions::V20210801 do
       expect(listings_restrictions.response_code).to eq(200)
       expect(JSON.parse(listings_restrictions.body)["restrictions"]).to eq([{}])
     end
+
+    it "sends reason_locale as the reasonLocale query param" do
+      stub_get_listings_restricted_with_reason_locale
+      listings_restrictions =
+        listings_redictions_client.get_listings_restrictions(asin, seller_id,
+                                                             amazon_marketplace_id, condition_type, reason_locale)
+      expect(listings_restrictions.response_code).to eq(200)
+      expect(JSON.parse(listings_restrictions.body)["restrictions"]).to be_present
+    end
   end
 end

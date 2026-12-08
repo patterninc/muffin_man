@@ -271,6 +271,11 @@ module Support
         .to_return(status: 200, body: File.read("./spec/support/get_listings_restrictions_unrestricted.json"), headers: {})
     end
 
+    def stub_get_listings_restricted_with_reason_locale
+      stub_request(:get, "https://#{hostname}/listings/2021-08-01/restrictions?asin=#{asin}&conditionType=#{condition_type}&marketplaceIds=#{amazon_marketplace_id}&reasonLocale=#{reason_locale}&sellerId=#{seller_id}")
+        .to_return(status: 200, body: File.read("./spec/support/get_listings_restrictions_restricted.json"), headers: {})
+    end
+
     def stub_sellers_account
       stub_request(:get, "https://#{hostname}/sellers/v1/account")
       .to_return(status: 200, body: File.read("./spec/support/get_sellers_account.json"), headers: {})
