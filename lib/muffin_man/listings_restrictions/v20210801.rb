@@ -27,7 +27,7 @@ module MuffinMan
         @query_params["asin"] = asin if asin
         @query_params["conditionType"] = condition_type if condition_type
         @query_params["sellerId"] = seller_id if seller_id
-        @query_params["reason_locale"] = reason_locale if reason_locale
+        @query_params["reasonLocale"] = reason_locale if reason_locale
         @request_type = "GET"
         call_api
       end

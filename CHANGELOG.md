@@ -1,3 +1,7 @@
+# 2.8.1
+
+- Listings Restrictions API v2021-08-01: send reason_locale as the reasonLocale query param (was ignored by Amazon)
+
 # 2.8.0 [#103](https://github.com/patterninc/muffin_man/pull/103)
 
 - Replenishment API v2022-11-07: listOffers, listOfferMetrics, and getSellingPartnerMetrics
